@@ -9,7 +9,7 @@
 ## SavedVariables: ForeverHunterPetUtilityDB
 
 ## X-License: GPL-3.0
-## X-Curse-Project-ID:
+## X-Curse-Project-ID: 1882458
 
 # Utilities
 Modules\ClassCheck.lua

@@ -46,8 +46,10 @@ local function Refresh()
         return
     end
     events:UnregisterEvent("PLAYER_REGEN_ENABLED")
-    local want = enabled and Known(CALL) and not UnitOnTaxi("player")
-        and not (suppress and Known(LONE_WOLF))
+local want = enabled and Known(CALL)
+    and (UnitExists("pet") or C_StableInfo.GetNumActivePets() > 0)
+    and not UnitOnTaxi("player")
+    and not (suppress and Known(LONE_WOLF))
     if not want then
         if visible then
             UnregisterStateDriver(call, "visibility")

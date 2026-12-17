@@ -1,0 +1,30 @@
+## Interface: 16001
+## Title: Forever Hunter Pet Utility
+## Notes: Lightweight, modular hunter pet management for World of Warcraft: Forever.
+## Author: Alluneve
+## Version: 0.0.1
+## IconTexture: Interface\Icons\Ability_Hunter_BeastCall
+## Category: Hunter
+## OptionalDeps: Alluneve-Debug
+## SavedVariables: ForeverHunterPetUtilityDB
+
+## X-License: GPL-3.0
+## X-Curse-Project-ID:
+
+# Utilities
+Modules\ClassCheck.lua
+Modules\Debug.lua
+
+# Modules
+Modules\UI\Popup.lua
+Modules\FoodSelection.lua
+Modules\Feeding.lua
+Modules\Happiness.lua
+Modules\Growl.lua
+Modules\PetAlert.lua
+Modules\UI\ItemBlacklist.lua
+Modules\UI\Config.lua
+
+
+# Core
+ForeverHunterPetUtility.lua

@@ -32,6 +32,7 @@ local function Build(f)
             db[section][key] = not not self:GetChecked()
             notify(section)
         end)
+        ns.ApplyCheckBoxSkin(b)
         return b, text
     end
 
@@ -85,11 +86,20 @@ local function CreateWindow()
     f:SetScript("OnDragStart", f.StartMoving)
     f:SetScript("OnDragStop", f.StopMovingOrSizing)
     f:SetScript("OnHide", f.StopMovingOrSizing)
+
     table.insert(UISpecialFrames, "FHPUOptions")
-    local heading = f:CreateFontString(nil,"OVERLAY","GameFontNormal")
-    heading:SetPoint("TOP",0,-5)
+
+    local heading = f.TitleText
+        or (f.TitleContainer and f.TitleContainer.TitleText)
+
+    if not heading then
+        heading = f:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+        heading:SetPoint("TOP", 0, -5)
+    end
+
     heading:SetText(title)
 
+    ns.ApplySkin(f)
 end
 
 function Config.Toggle()

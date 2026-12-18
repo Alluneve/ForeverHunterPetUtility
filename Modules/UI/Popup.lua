@@ -3,7 +3,10 @@ local _, ns = ...
 if not ns.IsClass("HUNTER") then return end
 
 local function CreatePopup(title, width, height, parent)
-    local frame = CreateFrame("Frame", nil, parent or UIParent, "BackdropTemplate")
+    local frame = CreateFrame(
+        "Frame", nil, parent or UIParent,
+        "BackdropTemplate,SecureHandlerBaseTemplate"
+    )
     frame:SetSize(width, height)
     frame:SetPoint("CENTER", UIParent, "CENTER", 0, 150)
     frame:SetFrameStrata("DIALOG")
@@ -43,9 +46,15 @@ local function CreatePopup(title, width, height, parent)
         return canvas
     end
 
-    local close = CreateFrame("Button", nil, frame, "UIPanelCloseButton")
+    local close = CreateFrame(
+        "Button", nil, frame,
+        "UIPanelCloseButton,SecureHandlerClickTemplate"
+    )
     close:SetPoint("TOPRIGHT", -4, -4)
-    close:SetScript("OnClick", popup.Hide)
+    close:SetFrameRef("popup", frame)
+    close:SetAttribute("_onclick", [[
+        self:GetFrameRef("popup"):Hide()
+    ]])
 
     return popup
 end

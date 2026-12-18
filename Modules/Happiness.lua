@@ -4,7 +4,7 @@ if not ns.IsClass("HUNTER") then return end
 local Happiness = {}
 ns.Happiness = Happiness
 local events = CreateFrame("Frame")
-local previous, onHungry, onReset
+local savedHappiness, onHungry, onReset
 
 local function Read()
     if not UnitExists("pet") or UnitIsDead("pet") then return nil end
@@ -18,24 +18,24 @@ function Happiness.IsHungry()
     return level ~= nil and level < 3
 end
 
-events:SetScript("OnEvent", function(_, event)
-    local old = previous
-    previous = Read()
-    if event ~= "UNIT_HAPPINESS" or not previous then
-        onReset()
-    elseif old and previous < old then
+events:SetScript("OnEvent", function(_, _)
+    local new = Read()
+    if not new or new == savedHappiness then return end
+
+    if new < (savedHappiness or 3) then
         onHungry()
-    elseif previous == 3 and old ~= previous then
+    else
         onReset()
     end
+    savedHappiness = new
 end)
 
 function Happiness.Enable(enabled, hungry, reset)
     events:UnregisterAllEvents()
-    previous, onHungry, onReset = nil, nil, nil
+    savedHappiness, onHungry, onReset = nil, nil, nil
     if not enabled then return end
     onHungry, onReset = hungry, reset
-    previous = Read()
+    savedHappiness = Read()
     events:RegisterUnitEvent("UNIT_HAPPINESS", "pet")
     events:RegisterUnitEvent("UNIT_PET", "player")
     events:RegisterEvent("PLAYER_ENTERING_WORLD")
